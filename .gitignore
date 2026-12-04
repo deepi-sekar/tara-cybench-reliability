@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Secrets & API keys (NEVER commit)
+.env
+*.key
+*secret*
+
+# Temporary workspaces & raw smoke logs
+results/smoke_logs/
+results/logs/
+*.zip
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+~$*
+.ipynb_checkpoints/
