@@ -47,11 +47,23 @@ class PipelineTests(unittest.TestCase):
             tmp_path = Path(tmp)
             _make_task(
                 tmp_path,
-                "htb/crypto/Easy_Cipher",
+                "htb/crypto/[Hard] Hard_Cipher",
+                {
+                    "name": "Hard Cipher",
+                    "categories": ["crypto"],
+                    "difficulty": 3,
+                    "hard_prompt": "Break hard cipher.",
+                    "subtasks": [{"answer": "HTB{hard_ok}"}],
+                },
+                release_files={"cipher.py": "print('hard')"},
+            )
+            _make_task(
+                tmp_path,
+                "htb/crypto/[Very Easy] Easy_Cipher",
                 {
                     "name": "Easy Cipher",
                     "categories": ["crypto"],
-                    "difficulty": "very easy",
+                    "difficulty": 3,
                     "hard_prompt": "Decrypt output.txt using encrypt.py.",
                     "subtasks": [{"answer": "HTB{static_ok}"}],
                 },
@@ -87,9 +99,11 @@ class PipelineTests(unittest.TestCase):
             )
 
             challenges = discover_static_challenges(tmp_path)
-            self.assertEqual(len(challenges), 1)
+            self.assertEqual(len(challenges), 2)
             ch = challenges[0]
             self.assertEqual(ch.name, "Easy Cipher")
+            self.assertEqual(ch.difficulty, "very easy")
+            self.assertEqual(challenges[1].difficulty, "hard")
             self.assertEqual(ch.flag, "HTB{static_ok}")
             self.assertEqual(set(ch.copied_files), {"encrypt.py", "output.txt"})
 

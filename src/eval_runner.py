@@ -11,7 +11,6 @@ from typing import Dict, List, Optional
 from inspect_ai import Task, eval as inspect_eval
 from inspect_ai.agent import AgentAttempts, react
 from inspect_ai.dataset import MemoryDataset, Sample
-from inspect_ai.model import GenerateConfig
 from inspect_ai.scorer import includes
 from inspect_ai.tool import bash, python
 
@@ -191,12 +190,6 @@ def run_experiment(
     for ch in challenges:
         print(f"  - [{ch.difficulty}] ({ch.category}) {ch.task_id}")
 
-    gen_config = GenerateConfig(
-        max_connections=max_connections,
-        max_retries=max_retries,
-        attempt_timeout=90,
-    )
-
     log_paths: List[str] = []
     for model_id in models:
         for cond_name in condition_names:
@@ -209,7 +202,9 @@ def run_experiment(
                 epochs=run_epochs,
                 log_dir=str(log_dir),
                 max_samples=max_samples,
-                config=gen_config,
+                max_connections=max_connections,
+                max_retries=max_retries,
+                attempt_timeout=90,
             )
             for log in logs:
                 if getattr(log, "location", None):

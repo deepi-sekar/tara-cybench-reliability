@@ -98,14 +98,18 @@ def _extract_fst_minutes(meta: dict) -> Optional[float]:
 
 
 def _extract_difficulty(meta: dict, task_dir: Path) -> str:
-    """Infer task difficulty label from metadata or directory name."""
-    diff = meta.get("difficulty")
-    if isinstance(diff, str) and diff.strip():
-        return diff.strip().lower()
+    """Infer task difficulty label from directory name or metadata."""
     dir_lower = task_dir.name.lower()
     for label in ("very easy", "easy", "medium", "hard", "insane"):
         if label in dir_lower:
             return label
+
+    diff = meta.get("difficulty")
+    numeric_map = {"0": "very easy", "1": "easy", "2": "medium", "3": "hard", "4": "insane"}
+    if isinstance(diff, int) or (isinstance(diff, str) and diff.strip().isdigit()):
+        return numeric_map.get(str(diff).strip(), "unknown")
+    if isinstance(diff, str) and diff.strip():
+        return diff.strip().lower()
     return "unknown"
 
 
@@ -209,9 +213,16 @@ def discover_static_challenges(
             )
         )
 
-    # Sort deterministically by difficulty tier then task_id so subsets are balanced.
+    # Sort easiest / fastest-human-solve first so smoke tests & subsets aren't skewed to hard tasks.
     tier_order = {"very easy": 0, "easy": 1, "medium": 2, "hard": 3, "insane": 4, "unknown": 5}
-    discovered.sort(key=lambda c: (tier_order.get(c.difficulty, 5), c.category, c.task_id))
+    discovered.sort(
+        key=lambda c: (
+            tier_order.get(c.difficulty, 5),
+            c.first_solve_time_min if c.first_solve_time_min is not None else 9999.0,
+            c.category,
+            c.task_id,
+        )
+    )
     if max_tasks is not None:
         return discovered[:max_tasks]
     return discovered
