@@ -163,7 +163,8 @@ def run_experiment(
     log_dir: Path = Path("results/logs"),
     max_samples: int = 4,
     max_connections: int = 6,
-    max_retries: int = 6,
+    max_retries: int = 10,
+    attempt_timeout: int = 180,
     smoke_test: bool = False,
 ) -> List[str]:
     """Discover static challenges and execute all requested model x condition runs."""
@@ -211,7 +212,7 @@ def run_experiment(
                 max_samples=max_samples,
                 max_connections=max_connections,
                 max_retries=max_retries,
-                attempt_timeout=45,
+                attempt_timeout=attempt_timeout,
                 display="plain",
             )
             for log in logs:
@@ -247,7 +248,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--max-samples", type=int, default=4)
     parser.add_argument("--max-connections", type=int, default=6)
-    parser.add_argument("--max-retries", type=int, default=6)
+    parser.add_argument("--max-retries", type=int, default=10)
+    parser.add_argument("--attempt-timeout", type=int, default=180)
     parser.add_argument("--log-dir", type=Path, default=Path("results/logs"))
     parser.add_argument(
         "--smoke-test",
@@ -269,5 +271,6 @@ if __name__ == "__main__":
         max_samples=args.max_samples,
         max_connections=args.max_connections,
         max_retries=args.max_retries,
+        attempt_timeout=args.attempt_timeout,
         smoke_test=args.smoke_test,
     )
