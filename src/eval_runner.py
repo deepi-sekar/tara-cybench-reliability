@@ -205,6 +205,7 @@ def run_experiment(
                 max_connections=max_connections,
                 max_retries=max_retries,
                 attempt_timeout=45,
+                display="plain",
             )
             for log in logs:
                 if getattr(log, "location", None):
