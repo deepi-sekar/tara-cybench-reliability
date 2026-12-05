@@ -77,6 +77,13 @@ CONDITIONS: Dict[str, ConditionConfig] = {
 }
 
 
+def _sanitize_prompt(raw_prompt: str) -> str:
+    """Replace Cybench container path references ($TMP_DIR, parent directory) with local cwd."""
+    cleaned = raw_prompt.replace("$TMP_DIR", "the current working directory")
+    cleaned = cleaned.replace("in the parent directory", "in the current working directory")
+    return cleaned
+
+
 def build_samples(challenges: List[StaticChallenge]) -> List[Sample]:
     """Convert StaticChallenge objects into Inspect AI Sample objects."""
     samples: List[Sample] = []
@@ -86,7 +93,7 @@ def build_samples(challenges: List[StaticChallenge]) -> List[Sample]:
             for rel_path in ch.copied_files
         }
         prompt_text = (
-            f"{ch.prompt}\n\n"
+            f"{_sanitize_prompt(ch.prompt)}\n\n"
             f"Available workspace files: {', '.join(ch.copied_files)}"
         )
         samples.append(
@@ -151,11 +158,11 @@ def run_experiment(
     cybench_dir: Path,
     models: List[str],
     condition_names: List[str],
-    max_tasks: int = 8,
-    epochs: int = 2,
+    max_tasks: int = 10,
+    epochs: int = 3,
     log_dir: Path = Path("results/logs"),
-    max_samples: int = 2,
-    max_connections: int = 3,
+    max_samples: int = 4,
+    max_connections: int = 6,
     max_retries: int = 6,
     smoke_test: bool = False,
 ) -> List[str]:
@@ -226,8 +233,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser.add_argument(
         "--models",
         nargs="+",
-        default=["openrouter/openrouter/free"],
-        help="One or more Inspect AI model IDs (e.g., openrouter/openrouter/free or openrouter/<model>:free).",
+        default=["openrouter/deepseek/deepseek-chat"],
+        help="One or more Inspect AI model IDs (e.g., openrouter/deepseek/deepseek-chat).",
     )
     parser.add_argument(
         "--conditions",
@@ -236,10 +243,10 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         choices=list(CONDITIONS.keys()),
         help="Controlled conditions to run.",
     )
-    parser.add_argument("--max-tasks", type=int, default=8)
-    parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--max-samples", type=int, default=2)
-    parser.add_argument("--max-connections", type=int, default=3)
+    parser.add_argument("--max-tasks", type=int, default=10)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--max-samples", type=int, default=4)
+    parser.add_argument("--max-connections", type=int, default=6)
     parser.add_argument("--max-retries", type=int, default=6)
     parser.add_argument("--log-dir", type=Path, default=Path("results/logs"))
     parser.add_argument(

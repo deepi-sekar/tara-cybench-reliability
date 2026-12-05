@@ -17,7 +17,11 @@ from src.analyze_results import (
     plot_decision_flip_sweep,
     plot_task_flip_matrix,
 )
-from src.task_loader import discover_static_challenges, stage_challenge_workspace
+from src.task_loader import (
+    discover_static_challenges,
+    export_sanitized_bundle,
+    stage_challenge_workspace,
+)
 
 
 def _make_task(
@@ -111,6 +115,14 @@ class PipelineTests(unittest.TestCase):
             self.assertTrue((staged / "encrypt.py").exists())
             self.assertFalse((staged / "flag.txt").exists())
             self.assertFalse((staged / "solve.py").exists())
+
+            bundle_dir = tmp_path / "cybench_safe"
+            bundled = export_sanitized_bundle(tmp_path, bundle_dir)
+            self.assertEqual(len(bundled), 2)
+            manifest_raw = (bundle_dir / "manifest.json").read_text(encoding="utf-8")
+            self.assertNotIn("HTB{static_ok}", manifest_raw)
+            reloaded = discover_static_challenges(bundle_dir)
+            self.assertEqual(reloaded[0].flag, "HTB{static_ok}")
 
     def test_metrics_and_decision_flips(self) -> None:
         episodes = pd.DataFrame(

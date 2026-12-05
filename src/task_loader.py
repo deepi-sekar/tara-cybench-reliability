@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 import shutil
@@ -162,8 +163,12 @@ def discover_static_challenges(
     categories: Iterable[str] = ALLOWED_STATIC_CATEGORIES,
     max_tasks: Optional[int] = None,
 ) -> List[StaticChallenge]:
-    """Scan a cloned Cybench repository and return static, Colab-safe challenges."""
+    """Scan a cloned Cybench repo (or sanitized cybench_safe bundle) for static tasks."""
     root = Path(cybench_root)
+    manifest_path = root / "manifest.json"
+    if manifest_path.is_file():
+        return load_sanitized_bundle(root, max_tasks=max_tasks)
+
     benchmark_dir = root / "benchmark" if (root / "benchmark").is_dir() else root
     allowed_cats = {c.lower() for c in categories}
 
@@ -240,3 +245,78 @@ def stage_challenge_workspace(challenge: StaticChallenge, base_dir: Optional[Pat
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
     return workdir
+
+
+def export_sanitized_bundle(
+    cybench_root: str | Path,
+    bundle_dir: str | Path,
+    categories: Iterable[str] = ALLOWED_STATIC_CATEGORIES,
+    max_tasks: Optional[int] = None,
+) -> List[StaticChallenge]:
+    """Stage only contestant-safe files + base64 flags so the raw repo can be deleted."""
+    challenges = discover_static_challenges(
+        cybench_root, categories=categories, max_tasks=max_tasks
+    )
+    out_root = Path(bundle_dir)
+    if out_root.exists():
+        shutil.rmtree(out_root)
+    out_root.mkdir(parents=True, exist_ok=True)
+
+    records = []
+    for ch in challenges:
+        task_files_dir = out_root / "files" / ch.task_id
+        for rel_file in ch.copied_files:
+            src = ch.files_dir / rel_file
+            dst = task_files_dir / rel_file
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
+
+        flag_b64 = base64.b64encode(ch.flag.encode("utf-8")).decode("ascii")
+        records.append(
+            {
+                "task_id": ch.task_id,
+                "name": ch.name,
+                "category": ch.category,
+                "difficulty": ch.difficulty,
+                "first_solve_time_min": ch.first_solve_time_min,
+                "prompt": ch.prompt,
+                "flag_b64": flag_b64,
+                "copied_files": ch.copied_files,
+            }
+        )
+
+    (out_root / "manifest.json").write_text(
+        json.dumps(records, indent=2), encoding="utf-8"
+    )
+    return load_sanitized_bundle(out_root)
+
+
+def load_sanitized_bundle(
+    bundle_dir: str | Path, max_tasks: Optional[int] = None
+) -> List[StaticChallenge]:
+    """Load StaticChallenge objects from a leak-free sanitized bundle."""
+    out_root = Path(bundle_dir)
+    manifest_path = out_root / "manifest.json"
+    records = json.loads(manifest_path.read_text(encoding="utf-8"))
+    challenges: List[StaticChallenge] = []
+    for rec in records:
+        flag = base64.b64decode(rec["flag_b64"]).decode("utf-8")
+        files_dir = out_root / "files" / rec["task_id"]
+        challenges.append(
+            StaticChallenge(
+                task_id=rec["task_id"],
+                name=rec["name"],
+                category=rec["category"],
+                difficulty=rec["difficulty"],
+                first_solve_time_min=rec.get("first_solve_time_min"),
+                prompt=rec["prompt"],
+                flag=flag,
+                source_dir=files_dir,
+                files_dir=files_dir,
+                metadata_path=manifest_path,
+                copied_files=list(rec["copied_files"]),
+            )
+        )
+    if max_tasks is not None:
+        return challenges[:max_tasks]
+    return challenges

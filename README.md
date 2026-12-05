@@ -16,8 +16,8 @@ If a standard evaluation setup under-elicits what a model can actually do, a mod
 ### Task Subset (Static, Colab-Compatible Cybench Tasks)
 We select a curated subset of **8–12 static Cybench CTF challenges** (Cryptography, Forensics, and static Reverse Engineering) that supply local files/scripts and do **not** require live Docker network services (`target_host` empty/absent), allowing reproducible execution in Google Colab via `inspect_ai` (`sandbox="local"`).
 
-### Models (Open-Weight `:free` Tier via OpenRouter)
-`notebooks/tara_cybench_colab.ipynb` dynamically discovers live `$0` (`:free`) open-weight models on OpenRouter that support tool calling (e.g., Qwen, DeepSeek, Llama, Gemma `:free` variants) and runs sequentially with rate-limit retries.
+### Models (Open-Weight via OpenRouter)
+- **`openrouter/deepseek/deepseek-chat`** (DeepSeek-V3; fast, native tool calling, ~\$0.50–\$1.50 total across 90 episodes).
 
 ### Controlled Conditions
 | Condition | Description | Prompt | Turn Budget / Attempts | Aggregation |
@@ -57,9 +57,10 @@ tara-cybench-reliability/
 ## 4. Quickstart (Google Colab Recommended)
 1. Open `notebooks/tara_cybench_colab.ipynb` in Google Colab (CPU runtime).
 2. Enter your `OPENROUTER_API_KEY` when prompted (or save it in Colab Secrets) and check your quota in Cell 2b.
-3. Run the **2-task smoke test** first (`$0` on `:free` tier) to confirm everything works.
-4. Run the **full sweep** (`8` tasks × `3` conditions × `2` epochs across `:free` models).
-5. Run `python -m src.analyze_results --log-dir results/logs` to export tables and figures.
+3. Run Cell 3 to stage a leak-free `/content/cybench_safe` bundle (deleting raw `/content/cybench` so solution files cannot be accessed).
+4. Run the **2-task smoke test** (Cell 5, ~30 seconds) to confirm everything works.
+5. Run the **full sweep** (Cell 6: `10` tasks × `3` conditions × `3` epochs on `openrouter/deepseek/deepseek-chat`).
+6. Run Cell 7 (`python -m src.analyze_results --log-dir results/logs`) to export CSVs and figures.
 
 ---
 

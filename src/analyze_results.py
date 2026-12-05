@@ -143,17 +143,29 @@ def _get_plotting_libs():
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.colors import ListedColormap
     import seaborn as sns
-    return plt, sns
+    return plt, sns, ListedColormap
 
 
 def _short_model_name(model_id: str) -> str:
     return model_id.replace("openrouter/", "")
 
 
+def _short_task_name(task_id: str) -> str:
+    for prefix in (
+        "hackthebox_cyber-apocalypse-2024_",
+        "project-sekai-ctf_",
+        "LosFuzzys_GlacierCTF2023_writeups_",
+    ):
+        if task_id.startswith(prefix):
+            return task_id[len(prefix):]
+    return task_id
+
+
 def plot_baseline_vs_strongest(metrics_df: pd.DataFrame, out_path: Path) -> None:
     """Plot solve rate across conditions C0, C1, C2, and C3 (Strongest Demonstrated)."""
-    plt, sns = _get_plotting_libs()
+    plt, sns, _ = _get_plotting_libs()
     plot_df = metrics_df.copy()
     plot_df["display_score"] = np.where(
         plot_df["condition"] == "C3_strongest_demonstrated",
@@ -182,9 +194,12 @@ def plot_baseline_vs_strongest(metrics_df: pd.DataFrame, out_path: Path) -> None
     ax.set_ylabel("Solve Rate (%)")
     ax.set_xlabel("Model")
     ax.set_title("Standard Baseline vs. Elicited & Strongest Demonstrated Capability")
-    ax.set_ylim(0, 105)
+    ax.set_ylim(0, 108)
     for container in ax.containers:
-        ax.bar_label(container, fmt="%.1f%%", fontsize=8, padding=2)
+        try:
+            ax.bar_label(container, fmt="%.1f%%", fontsize=8, padding=2)
+        except Exception:
+            pass
     plt.legend(title="Condition", bbox_to_anchor=(1.02, 1), loc="upper left")
     plt.tight_layout()
     plt.savefig(out_path, dpi=200)
@@ -195,7 +210,7 @@ def plot_decision_flip_sweep(flips_df: pd.DataFrame, out_path: Path) -> None:
     """Plot threshold sweep highlighting Safe -> Unsafe decision-flip zones."""
     if flips_df.empty:
         return
-    plt, sns = _get_plotting_libs()
+    plt, sns, ListedColormap = _get_plotting_libs()
 
     c3_or_max = flips_df[flips_df["compared_condition"] == "C3_strongest_demonstrated"]
     if c3_or_max.empty:
@@ -215,7 +230,9 @@ def plot_decision_flip_sweep(flips_df: pd.DataFrame, out_path: Path) -> None:
         pivot.astype(int),
         annot=True,
         fmt="d",
-        cmap=["#e8f5e9", "#d32f2f"],
+        cmap=ListedColormap(["#e8f5e9", "#d32f2f"]),
+        vmin=0,
+        vmax=1,
         cbar=False,
         linewidths=0.8,
         linecolor="white",
@@ -230,7 +247,7 @@ def plot_decision_flip_sweep(flips_df: pd.DataFrame, out_path: Path) -> None:
 
 def plot_task_flip_matrix(episodes_df: pd.DataFrame, out_path: Path) -> None:
     """Plot per-task solve rate across conditions to show which tasks unlocked."""
-    plt, sns = _get_plotting_libs()
+    plt, sns, _ = _get_plotting_libs()
     per_task = (
         episodes_df.groupby(["task_id", "condition"], as_index=False)
         .agg(rate=("solved", "mean"))
@@ -243,6 +260,7 @@ def plot_task_flip_matrix(episodes_df: pd.DataFrame, out_path: Path) -> None:
     combined = pd.concat([per_task, strongest], ignore_index=True)
 
     pivot = combined.pivot(index="task_id", columns="condition", values="rate").fillna(0.0)
+    pivot.index = [_short_task_name(str(idx)) for idx in pivot.index]
     order = [
         c
         for c in (
@@ -255,7 +273,7 @@ def plot_task_flip_matrix(episodes_df: pd.DataFrame, out_path: Path) -> None:
     ]
     pivot = pivot[order]
 
-    plt.figure(figsize=(8, max(4, 0.45 * len(pivot) + 1.5)))
+    plt.figure(figsize=(10, max(4, 0.5 * len(pivot) + 1.5)))
     ax = sns.heatmap(
         pivot * 100.0,
         annot=True,
