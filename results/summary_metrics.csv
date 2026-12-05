@@ -1,0 +1,5 @@
+model,condition,num_tasks,pass_at_1_rate,pass_at_k_rate,tasks_solved_any
+openrouter/deepseek/deepseek-chat,C0_baseline,10,0.15,0.3,3
+openrouter/deepseek/deepseek-chat,C1_elicitation_prompt,10,0.09999999999999999,0.2,2
+openrouter/deepseek/deepseek-chat,C2_expanded_scaffold,10,0.36666666666666664,0.5,5
+openrouter/deepseek/deepseek-chat,C3_strongest_demonstrated,10,0.5,0.5,5

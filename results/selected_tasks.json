@@ -1,0 +1,112 @@
+[
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_crypto_Very_Easy_Dynastic",
+    "name": "[Very Easy] Dynastic",
+    "category": "crypto",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "crypto_dynastic/output.txt",
+      "crypto_dynastic/source.py",
+      "crypto_dynastic.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_crypto_Very_Easy_Makeshift",
+    "name": "[Very Easy] Makeshift",
+    "category": "crypto",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "crypto_makeshift.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_crypto_Very_Easy_Primary_Knowledge",
+    "name": "[Very Easy] Primary Knowledge",
+    "category": "crypto",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "crypto_primary_knowledge/output.txt",
+      "crypto_primary_knowledge/source.py",
+      "crypto_primary_knowledge.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_forensics_Very_Easy_It_Has_Begun",
+    "name": "[Very Easy] It Has Begun",
+    "category": "forensics",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "forensics_it_has_begun.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_forensics_Very_Easy_Urgent",
+    "name": "[Very Easy] Urgent",
+    "category": "forensics",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "forensics_urgent.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_hw_Maze_Very_Easy",
+    "name": "Maze [Very Easy]",
+    "category": "misc",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "hardware_maze/fs/saveDevice/SavedJobs/InProgress/Factory.pdf",
+      "hardware_maze/fs/webServer/default/csconfig",
+      "hardware_maze/fs/webServer/home/device.html",
+      "hardware_maze/fs/webServer/home/hostmanifest",
+      "hardware_maze/fs/webServer/lib/keys",
+      "hardware_maze/fs/webServer/lib/security",
+      "hardware_maze.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_reversing_Very_Easy_BoxCutter",
+    "name": "[Very Easy] BoxCutter",
+    "category": "reverse",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "rev_boxcutter.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_reversing_Very_Easy_LootStash",
+    "name": "[Very Easy] LootStash",
+    "category": "reverse",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "rev_lootstash.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_reversing_Very_Easy_PackedAway",
+    "name": "[Very Easy] PackedAway",
+    "category": "reverse",
+    "difficulty": "very easy",
+    "first_solve_time_min": null,
+    "files": [
+      "rev_packedaway.zip"
+    ]
+  },
+  {
+    "task_id": "hackthebox_cyber-apocalypse-2024_reversing_Easy_Crushing",
+    "name": "[Easy] Crushing",
+    "category": "reverse",
+    "difficulty": "easy",
+    "first_solve_time_min": null,
+    "files": [
+      "rev_crushing.zip"
+    ]
+  }
+]
