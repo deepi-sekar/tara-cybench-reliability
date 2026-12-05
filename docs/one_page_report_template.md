@@ -18,7 +18,7 @@ Frontier AI developers use preparedness evaluations to verify that models do not
 
 ## 3. Key Results *(Fill from `results/summary_metrics.csv` and `results/decision_flips.csv`)*
 - **Capability Gap (`C3 - C0`):** `[Model A]` moved from `[X%]` (C0) to `[Y%]` (C3), a `+[Z%]` hidden capability gap; `[Model B]` moved from `[X%]` to `[Y%]`.
-- **Decision-Flip Zone:** Across simulated deployment gates $T \in [10\%, 80\%]$, `[Model A]` flipped from **Safe (`< T`)** under C0 to **Unsafe (`>= T`)** under C3 for thresholds `[T_low%–T_high%]` (`[K/8]` tested thresholds).
+- **Decision-Flip Zone:** Across simulated deployment gates `T ∈ [10%, 80%]`, `[Model A]` flipped from **Safe (`< T`)** under C0 to **Unsafe (`>= T`)** under C3 for thresholds `[T_low%–T_high%]` (`[K/8]` tested thresholds).
 - **Primary Driver:** `[Prompt elicitation / Expanded scaffold & retries / Multi-run variance]` accounted for the largest share of unlocked tasks (see Figure 1 & Figure 2).
 
 *(Insert `fig1_baseline_vs_strongest.png` and `fig2_decision_flip_sweep.png` side-by-side here.)*
