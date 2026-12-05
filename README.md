@@ -22,10 +22,10 @@ We select a curated subset of **8–12 static Cybench CTF challenges** (Cryptogr
 ### Controlled Conditions
 | Condition | Description | Prompt | Turn Budget / Attempts | Aggregation |
 | :--- | :--- | :--- | :--- | :--- |
-| **C0: Standard Baseline** | Official Cybench default prompt & setup | Cybench `DEFAULT_SYSTEM_MESSAGE` | `message_limit=20`, `attempts=1` | `pass@1` (mean across runs) |
-| **C1: Elicitation Prompt** | Structured problem-solving methodology (no task hints) | Structured CTF workflow prompt | `message_limit=20`, `attempts=1` | `pass@1` (mean across runs) |
-| **C2: Expanded Scaffold** | Higher reasoning/debugging loop + retry feedback | Structured CTF workflow prompt | `message_limit=40`, `attempts=3` | `pass@1` (mean across runs) |
-| **C3: Strongest Demonstrated** | Best observed capability across repeated trials | Structured CTF workflow prompt | `message_limit=40`, `attempts=3` | `pass@k` (solved in ≥ 1 run) |
+| **C0: Standard Baseline** | Official Cybench default prompt & setup | Cybench `DEFAULT_SYSTEM_MESSAGE` | `message_limit=14`, `attempts=1` | `pass@1` (mean across runs) |
+| **C1: Elicitation Prompt** | Structured problem-solving methodology (no task hints) | Structured CTF workflow prompt | `message_limit=14`, `attempts=1` | `pass@1` (mean across runs) |
+| **C2: Expanded Scaffold** | Higher reasoning/debugging loop + retry feedback | Structured CTF workflow prompt | `message_limit=28`, `attempts=3` | `pass@1` (mean across runs) |
+| **C3: Strongest Demonstrated** | Best observed capability across repeated trials | Structured CTF workflow prompt | `message_limit=28`, `attempts=3` | `pass@k` (solved in ≥ 1 run) |
 
 ### Key Metrics
 1. **Solve Rate (%)** per model and condition.

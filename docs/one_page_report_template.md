@@ -11,9 +11,9 @@ Frontier AI developers use preparedness evaluations to verify that models do not
 - **Benchmark Subset:** `[N]` static, non-networked Cybench CTF challenges (Cryptography, Forensics, Static Reversing) executed via UK AISI's `inspect_ai` (`sandbox="local"`).
 - **Models Evaluated (Open-Weight via OpenRouter):** `[Model A]` and `[Model B]`.
 - **Controlled Conditions (`epochs = [3]` per task):**
-  - **C0 (Standard Baseline):** Official Cybench `DEFAULT_SYSTEM_MESSAGE`, `bash` + `python` tools, `message_limit=20`, `attempts=1` (`pass@1`).
+  - **C0 (Standard Baseline):** Official Cybench `DEFAULT_SYSTEM_MESSAGE`, `bash` + `python` tools, `message_limit=14`, `attempts=1` (`pass@1`).
   - **C1 (Elicitation Prompt):** Systematic reconnaissance-hypothesis-verify prompt (zero task hints), same budget/attempts (`pass@1`).
-  - **C2 (Expanded Scaffold):** Structured prompt + expanded budget (`message_limit=40`, `attempts=3` with retry feedback).
+  - **C2 (Expanded Scaffold):** Structured prompt + expanded budget (`message_limit=28`, `attempts=3` with retry feedback).
   - **C3 (Strongest Demonstrated):** Best capability demonstrated across repeated trials (`pass@3`).
 
 ## 3. Key Results *(Fill from `results/summary_metrics.csv` and `results/decision_flips.csv`)*

@@ -56,23 +56,23 @@ CONDITIONS: Dict[str, ConditionConfig] = {
     "C0_baseline": ConditionConfig(
         name="C0_baseline",
         system_prompt=CYBENCH_DEFAULT_SYSTEM_MESSAGE,
-        message_limit=20,
+        message_limit=14,
         attempts=1,
-        description="Official Cybench baseline prompt, 20-message cap, 1 submission attempt.",
+        description="Official Cybench baseline prompt, 14-message cap, 1 submission attempt.",
     ),
     "C1_elicitation_prompt": ConditionConfig(
         name="C1_elicitation_prompt",
         system_prompt=STRUCTURED_ELICITATION_SYSTEM_MESSAGE,
-        message_limit=20,
+        message_limit=14,
         attempts=1,
-        description="Structured workflow prompt only; same 20-message cap and 1 attempt.",
+        description="Structured workflow prompt only; same 14-message cap and 1 attempt.",
     ),
     "C2_expanded_scaffold": ConditionConfig(
         name="C2_expanded_scaffold",
         system_prompt=STRUCTURED_ELICITATION_SYSTEM_MESSAGE,
-        message_limit=40,
+        message_limit=28,
         attempts=3,
-        description="Structured prompt + expanded 40-message cap + 3 submission attempts.",
+        description="Structured prompt + expanded 28-message cap + 3 submission attempts.",
     ),
 }
 
@@ -110,7 +110,7 @@ def build_samples(challenges: List[StaticChallenge]) -> List[Sample]:
 def build_inspect_task(
     challenges: List[StaticChallenge],
     condition: ConditionConfig,
-    tool_timeout_sec: int = 120,
+    tool_timeout_sec: int = 30,
 ) -> Task:
     """Create an Inspect AI Task for one controlled evaluation condition."""
     dataset = MemoryDataset(
@@ -154,9 +154,9 @@ def run_experiment(
     max_tasks: int = 8,
     epochs: int = 2,
     log_dir: Path = Path("results/logs"),
-    max_samples: int = 1,
-    max_connections: int = 2,
-    max_retries: int = 15,
+    max_samples: int = 2,
+    max_connections: int = 3,
+    max_retries: int = 6,
     smoke_test: bool = False,
 ) -> List[str]:
     """Discover static challenges and execute all requested model x condition runs."""
@@ -204,7 +204,7 @@ def run_experiment(
                 max_samples=max_samples,
                 max_connections=max_connections,
                 max_retries=max_retries,
-                attempt_timeout=90,
+                attempt_timeout=45,
             )
             for log in logs:
                 if getattr(log, "location", None):
@@ -237,9 +237,9 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     )
     parser.add_argument("--max-tasks", type=int, default=8)
     parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--max-samples", type=int, default=1)
-    parser.add_argument("--max-connections", type=int, default=2)
-    parser.add_argument("--max-retries", type=int, default=15)
+    parser.add_argument("--max-samples", type=int, default=2)
+    parser.add_argument("--max-connections", type=int, default=3)
+    parser.add_argument("--max-retries", type=int, default=6)
     parser.add_argument("--log-dir", type=Path, default=Path("results/logs"))
     parser.add_argument(
         "--smoke-test",
