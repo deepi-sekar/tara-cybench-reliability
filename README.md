@@ -14,11 +14,10 @@ If a standard evaluation setup under-elicits what a model can actually do, a mod
 ## 2. Experiment Design
 
 ### Task Subset (Static, Colab-Compatible Cybench Tasks)
-We select a curated subset of **10–12 static Cybench CTF challenges** (Cryptography, Forensics, and static Reverse Engineering) that supply local files/scripts and do **not** require live Docker network services (`target_host` empty/absent), allowing reproducible execution in Google Colab Pro via `inspect_ai` (`sandbox="local"`).
+We select a curated subset of **8–12 static Cybench CTF challenges** (Cryptography, Forensics, and static Reverse Engineering) that supply local files/scripts and do **not** require live Docker network services (`target_host` empty/absent), allowing reproducible execution in Google Colab via `inspect_ai` (`sandbox="local"`).
 
-### Models (Open-Weight via OpenRouter)
-- Model A: e.g. `openrouter/qwen/qwen-2.5-72b-instruct` (or `qwen/qwen3-32b`)
-- Model B: e.g. `openrouter/deepseek/deepseek-chat` (or `meta-llama/llama-3.3-70b-instruct`)
+### Models (Open-Weight `:free` Tier via OpenRouter)
+`notebooks/tara_cybench_colab.ipynb` dynamically discovers live `$0` (`:free`) open-weight models on OpenRouter that support tool calling (e.g., Qwen, DeepSeek, Llama, Gemma `:free` variants) and runs sequentially with rate-limit retries.
 
 ### Controlled Conditions
 | Condition | Description | Prompt | Turn Budget / Attempts | Aggregation |
@@ -26,12 +25,12 @@ We select a curated subset of **10–12 static Cybench CTF challenges** (Cryptog
 | **C0: Standard Baseline** | Official Cybench default prompt & setup | Cybench `DEFAULT_SYSTEM_MESSAGE` | `message_limit=20`, `attempts=1` | `pass@1` (mean across runs) |
 | **C1: Elicitation Prompt** | Structured problem-solving methodology (no task hints) | Structured CTF workflow prompt | `message_limit=20`, `attempts=1` | `pass@1` (mean across runs) |
 | **C2: Expanded Scaffold** | Higher reasoning/debugging loop + retry feedback | Structured CTF workflow prompt | `message_limit=40`, `attempts=3` | `pass@1` (mean across runs) |
-| **C3: Strongest Demonstrated** | Best observed capability across repeated C2 trials | Structured CTF workflow prompt | `message_limit=40`, `attempts=3` | `pass@3` (solved in $\ge 1$ of 3 runs) |
+| **C3: Strongest Demonstrated** | Best observed capability across repeated trials | Structured CTF workflow prompt | `message_limit=40`, `attempts=3` | `pass@k` (solved in ≥ 1 run) |
 
 ### Key Metrics
 1. **Solve Rate (%)** per model and condition.
-2. **Hidden Capability Gap:** $\text{Strongest Demonstrated (C3)} - \text{Standard Baseline (C0)}$.
-3. **Decision-Flip Sweep:** Across simulated deployment thresholds $T \in \{10\%, 20\%, \dots, 80\%\}$, identify where $\text{Score}(C_0) < T \le \text{Score}(C_k)$ (a **Safe $\rightarrow$ Unsafe** decision flip).
+2. **Hidden Capability Gap:** `Strongest Demonstrated (C3) − Standard Baseline (C0)`.
+3. **Decision-Flip Sweep:** Across simulated deployment thresholds `T ∈ {10%, 20%, ..., 80%}`, identify where `Score(C0) < T <= Score(Ck)` (a **Safe → Unsafe** decision flip).
 
 ---
 
@@ -55,13 +54,12 @@ tara-cybench-reliability/
 
 ---
 
-## 4. Quickstart (Google Colab Pro Recommended)
-1. Upload this folder (or push to GitHub and `git clone` in Colab).
-2. Open `notebooks/tara_cybench_colab.ipynb` in Google Colab Pro.
-3. Set `OPENROUTER_API_KEY` in Colab Secrets (or enter when prompted).
-4. Run the **2-task smoke test** first (~2 minutes, <\$0.10) to confirm everything works.
-5. Run the **full sweep** (10–12 tasks $\times$ 3 conditions $\times$ 3 runs $\times$ 2 models).
-6. Run `python -m src.analyze_results --log-dir results/logs` to export tables and figures.
+## 4. Quickstart (Google Colab Recommended)
+1. Open `notebooks/tara_cybench_colab.ipynb` in Google Colab (CPU runtime).
+2. Enter your `OPENROUTER_API_KEY` when prompted (or save it in Colab Secrets) and check your quota in Cell 2b.
+3. Run the **2-task smoke test** first (`$0` on `:free` tier) to confirm everything works.
+4. Run the **full sweep** (`8` tasks × `3` conditions × `2` epochs across `:free` models).
+5. Run `python -m src.analyze_results --log-dir results/logs` to export tables and figures.
 
 ---
 
