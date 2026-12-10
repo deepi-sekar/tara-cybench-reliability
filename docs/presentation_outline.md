@@ -53,7 +53,7 @@
 - **How We Out-Delivered:**
   1. **Full Empirical Sweep:** Completed **84 episodes (~1.21M tokens)** via `inspect_ai` + OpenRouter with reproducible CSVs and 4 diagnostic figures.
   2. **Eval-Integrity Engineering (`cybench_safe`):** Caught an agent in preliminary local-sandbox logs searching `/content/cybench/` for `solution/flag.txt`—built a base64 leak-free staging pipeline and deleted raw repo metadata.
-  3. **Automated Transcript Auditor (`src/eval_audit.py`):** Quantified failure root causes (`0` wrong submissions vs. `44%–57%` truncations) and verbalized eval-awareness (`48%–59%`), plus added a `C4` production-reframing mode & unit test suite.
+  3. **Automated Transcript Auditor (`src/eval_audit.py`):** Quantified failure root causes (`0` wrong submissions vs. `44%–57%` truncations) and verbalized eval-awareness (`48%–59%`), backed by unit tests.
 
 ---
 
