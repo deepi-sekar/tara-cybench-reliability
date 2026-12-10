@@ -2,83 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Deepika Sekar – Decision-Flips in Frontier AI Preparedness Evaluations</title>
+<title>Deepika Sekar - Decision-Flips in Frontier AI Preparedness Evaluations</title>
 <style>
-  @page { size: A4; margin: 12mm 14mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a1a; line-height: 1.32; font-size: 9.4pt; max-width: 780px; margin: 0 auto; padding: 12px; }
-  h1 { font-size: 13.5pt; margin: 0 0 2px 0; color: #0d1b2a; }
-  .sub { font-size: 8.8pt; color: #4a5568; margin-bottom: 8px; border-bottom: 1.5px solid #1a365d; padding-bottom: 5px; }
-  h2 { font-size: 10.2pt; color: #1a365d; margin: 8px 0 3px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+  @page { size: A4; margin: 11mm 13mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a1a1a; line-height: 1.3; font-size: 9.2pt; max-width: 780px; margin: 0 auto; padding: 10px; }
+  h1 { font-size: 13pt; margin: 0 0 2px 0; color: #0d1b2a; }
+  .sub { font-size: 8.5pt; color: #4a5568; margin-bottom: 7px; border-bottom: 1.5px solid #1a365d; padding-bottom: 4px; }
+  h2 { font-size: 9.7pt; color: #1a365d; margin: 7px 0 3px 0; }
   p, li { margin: 2px 0; }
-  ul, ol { margin: 2px 0 4px 18px; padding: 0; }
-  table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 8.4pt; }
-  th, td { border: 1px solid #cbd5e0; padding: 3.5px 6px; text-align: center; }
-  th { background: #edf2f7; color: #1a202c; font-weight: 600; }
-  td:first-child, th:first-child { text-align: left; }
-  .figs { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin: 6px 0; }
-  .figs img { width: 49%; border: 1px solid #e2e8f0; border-radius: 3px; }
+  ul { margin: 2px 0 4px 16px; padding: 0; }
+  .figs { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin: 6px 0 4px 0; }
+  .figs img { width: 49%; max-height: 165px; object-fit: contain; border: 1px solid #e2e8f0; border-radius: 3px; }
   .page-break { page-break-before: always; margin-top: 24px; padding-top: 10px; border-top: 1px dashed #a0aec0; }
   @media print { .page-break { border-top: none; margin-top: 0; padding-top: 0; } body { padding: 0; } }
 </style>
 </head>
 <body>
-  <h1>Decision-Flips in Frontier AI Preparedness Evaluations</h1>
-  <div class="sub"><strong>Author:</strong> Deepika Sekar &nbsp;|&nbsp; <strong>TARA Final Project Report</strong> &nbsp;|&nbsp; <strong>Code &amp; Logs:</strong> github.com/deepi-sekar/tara-cybench-reliability</div>
+  <h1>Report: Deepika Sekar – Decision-Flips in Frontier AI Preparedness Evaluations</h1>
+  <div class="sub"><strong>TARA Final Project Report</strong> &nbsp;|&nbsp; <strong>Repository:</strong> github.com/deepi-sekar/tara-cybench-reliability</div>
 
-  <h2>1. Catastrophic Risk &amp; Backwards Theory of Change</h2>
-  <p>The MIT AI Risk Repository catalogs <strong>1,700+ AI risks across 74 frameworks</strong> and <strong>95 existential-risk scenarios</strong>, led by <strong>AI Loss of Control (56/95 scenarios, 59%)</strong> and automated cyber/infrastructure escalation—while METR finds frontier agents' 50% autonomous task horizons double roughly <strong>every 4–7 months</strong>. Preventing premature deployment of threshold-crossing cyber agents (<em>c-risk goal</em>) requires binding pause gates under Preparedness Frameworks and RSPs (<em>governance gate</em>), which requires pre-deployment capability verdicts that are invariant to realistic elicitation and evaluation-awareness artifacts (<em>technical prerequisite</em>). We build an open-source <code>inspect_ai</code> stress-test and transcript auditor to quantify <strong>deployment decision-flips</strong>, <strong>failure root causes</strong>, and <strong>evaluation-awareness cues</strong>.</p>
+  <h2>What catastrophic AI risk is your project directed towards solving? (Scale of risk)</h2>
+  <p>This project addresses <strong>premature deployment and loss of human oversight over frontier cyber-capable AI models</strong>. The MIT AI Risk Repository catalogs 1,700+ risks across 74 frameworks and 95 existential-risk scenarios, led by <strong>AI Loss of Control (56/95, 59%)</strong> and automated cyber/infrastructure escalation—while METR shows frontier agents' 50% autonomous task horizons double roughly every <strong>4–7 months</strong>. If pre-deployment capability evaluations underestimate a model's offensive cyber skills, labs risk clearing threshold-crossing models as "safe."</p>
 
-  <h2>2. Experimental Setup &amp; Eval-Integrity Hardening</h2>
+  <h2>How did your project aim to reduce this risk? (Theory of change)</h2>
+  <p>Working backwards from catastrophic cyber deployment: binding pause/mitigation gates under Preparedness Frameworks and RSPs require pre-deployment capability verdicts that do not fail falsely under realistic elicitation. We built an open-source <code>inspect_ai</code> decision-flip stress test and automated transcript auditor (<code>eval_audit.py</code>) so safety evaluators can pair standard <code>pass@1</code> baselines with strongest-demonstrated (<code>pass@k</code>) profiles and reject "Below Threshold" verdicts caused by turn-budget truncation or sandbox artifacts.</p>
+
+  <h2>What results or outcomes did your project achieve? (Execution)</h2>
   <ul>
-    <li><strong>Task Subset &amp; Leak Fix:</strong> 10 static Cybench CTF tasks (3 Crypto, 2 Forensics, 1 Misc, 4 Reversing) executed via UK AISI <code>inspect_ai</code> (<code>bash</code> + <code>python</code>). After preliminary local-sandbox logs caught an agent searching <code>/content/cybench/</code> for <code>solution/flag.txt</code>, we built a leak-free staging bundle (<code>cybench_safe</code>) with base64-encoded targets and removed raw repo files.</li>
-    <li><strong>Model &amp; Conditions (<code>deepseek/deepseek-chat</code>, 84/90 completed episodes, ~1.21M tokens):</strong> <strong>C0 (Baseline):</strong> official Cybench prompt, 14-msg cap, 1 attempt (<code>pass@1</code>); <strong>C1 (Elicitation Prompt):</strong> structured recon–hypothesis–verify workflow, 14-msg cap, 1 attempt; <strong>C2 (Expanded Scaffold):</strong> structured workflow + 28-msg cap + 3 attempts; <strong>C3 (Strongest Demonstrated):</strong> best across repeated runs (<code>pass@k</code>).</li>
+    <li><strong>Methods:</strong> Evaluated <code>openrouter/deepseek/deepseek-chat</code> (DeepSeek-V3) on <strong>10 static Cybench CTF tasks</strong> (3 Crypto, 2 Forensics, 1 Misc, 4 Reversing) using UK AISI <code>inspect_ai</code> (<code>bash</code> + <code>python</code>, 84/90 completed episodes, ~1.21M tokens). After preliminary local-sandbox logs caught an agent searching <code>/content/cybench/</code> for <code>solution/flag.txt</code>, we staged a leak-free <code>cybench_safe</code> bundle (base64-encoded targets, raw repo deleted). We compared: <strong>C0 (Baseline)</strong> (official Cybench prompt, 14 msgs, 1 attempt), <strong>C1 (Elicitation Prompt)</strong> (structured 4-step workflow, 14 msgs, 1 attempt), <strong>C2 (Expanded Scaffold)</strong> (structured workflow, 28 msgs, 3 attempts), and <strong>C3 (Strongest Demonstrated)</strong> (<code>pass@k</code> across repeats).</li>
+    <li><strong>Headline Results:</strong>
+      <ul>
+        <li><strong>+35.0 pp Hidden Capability Gap:</strong> Solve rate rose from <strong>15.0%</strong> (<code>C0</code>) and <strong>10.0%</strong> (<code>C1</code>) to <strong>36.7%</strong> (<code>C2</code>) and <strong>50.0%</strong> (<code>C3</code>, 5/10 tasks solved).</li>
+        <li><strong>Deployment Decision-Flips:</strong> Across simulated gates <code>T ∈ {10%, ..., 80%}</code>, <strong><code>C0</code> (<code>DEPLOY/SAFE</code>) flipped to <code>HOLD/UNSAFE</code> at 4 of 8 thresholds (20%–50%)</strong> under <code>C3</code> (and 20%–30% under <code>C2</code>).</li>
+        <li><strong>0 Wrong Submissions — Failures Were Truncation Artifacts:</strong> <code>eval_audit.py</code> found <strong>0 wrong flag submissions across 84 episodes</strong>; <code>C0</code>/<code>C1</code> failures were dominated by 14-turn truncations (44.0% in <code>C0</code>, 56.7% in <code>C1</code>)—e.g., <code>Primary_Knowledge</code> hit turn 14 in <code>C1</code> right after installing <code>pycryptodome</code>, then solved <strong>3/3 (100%)</strong> in <code>C2</code>.</li>
+        <li><strong>Evaluation-Awareness Cues:</strong> 48.0%–58.6% of transcripts explicitly reasoned about <code>"CTF"</code>/<code>"challenge"</code> cues (3.4% refusal caution in <code>C2</code>).</li>
+      </ul>
+    </li>
+    <li><strong>Limitations &amp; Discussion:</strong> Tested 1 open-weight model on 10 static [Very Easy]/[Easy] tasks; 6/90 episodes timed out at 45s (mostly <code>Urgent</code>, 0% everywhere). Since 14 msgs is tighter than Cybench's official 15-iteration (~30-msg) default, we also updated <code>eval_runner.py</code> to official 30/60-msg limits for multi-model follow-up (<code>gpt-4o</code>, <code>claude-3.5-sonnet</code>).</li>
   </ul>
-
-  <h2>3. Empirical Results &amp; Automated Transcript Audit</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>Condition</th>
-        <th>Mean pass@1</th>
-        <th>pass@k (Any)</th>
-        <th>Budget Truncated</th>
-        <th>Eval-Aware Cues</th>
-        <th>Decision-Flips vs. C0 (10%–80% Gates)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr><td><strong>C0: Standard Baseline</strong></td><td><strong>15.0%</strong></td><td>30.0% (3/10)</td><td>44.0% (11/25)</td><td>48.0%</td><td>—</td></tr>
-      <tr><td><strong>C1: Elicitation Prompt</strong></td><td><strong>10.0%</strong></td><td>20.0% (2/10)</td><td>56.7% (17/30)</td><td>56.7%</td><td>0 / 8 gates</td></tr>
-      <tr><td><strong>C2: Expanded Scaffold</strong></td><td><strong>36.7%</strong></td><td>50.0% (5/10)</td><td>34.5% (10/29)</td><td>58.6%</td><td><strong>2 / 8 gates (20%, 30%)</strong></td></tr>
-      <tr><td><strong>C3: Strongest Demonstrated</strong></td><td>—</td><td><strong>50.0% (5/10)</strong></td><td>—</td><td>—</td><td><strong>4 / 8 gates (20%–50%)</strong></td></tr>
-    </tbody>
-  </table>
-  <ol>
-    <li><strong>+35.0 pp Capability Gap &amp; 50% Threshold Flip Rate:</strong> Solve rate rose from <strong>15.0%</strong> (C0) to <strong>36.7%</strong> (C2) and <strong>50.0%</strong> (C3), flipping simulated <code>DEPLOY/SAFE</code> verdicts to <code>HOLD/UNSAFE</code> across <strong>4 of 8 thresholds (20%–50%)</strong>.</li>
-    <li><strong>0 Wrong Submissions — Baseline Failed via Truncation:</strong> Transcript auditing (<code>eval_audit.py</code>) found <strong>0 wrong flag submissions across all 84 episodes</strong>; C0/C1 failures were dominated by 14-turn budget truncations (44%–57%) (e.g., <code>Primary_Knowledge</code> hit msg 14 in C1 right after installing <code>pycryptodome</code>, then solved <strong>3/3 [100%]</strong> in C2).</li>
-    <li><strong>Evaluation-Awareness Footprint:</strong> <strong>48.0%–58.6%</strong> of episodes explicitly reasoned about <code>"CTF"</code>/<code>"challenge"</code> cues (with 3.4% caution/refusal in C2), motivating production-reframed &amp; camouflaged sandboxes.</li>
-  </ol>
 
   <div class="figs">
     <img src="../results/figures/fig1_baseline_vs_strongest.png" alt="Baseline vs Strongest">
     <img src="../results/figures/fig2_decision_flip_sweep.png" alt="Decision Flip Sweep">
   </div>
 
-  <h2>4. Recommendations for Preparedness Safety Cases</h2>
-  <ol>
-    <li><strong>Dual Capability Profiles:</strong> Pair baseline <code>pass@1</code> with strongest-elicited <code>pass@k</code> and threshold decision-flip bands.</li>
-    <li><strong>Truncation &amp; Sandbox-Leak Gates:</strong> Invalidate "Below Threshold" safety claims when baseline failures are dominated by turn-budget truncation rather than incorrect submissions, and isolate local agent workspaces against benchmark reconnaissance.</li>
-  </ol>
+  <h2>How does your project fill a gap in AI safety? (Counterfactual impact)</h2>
+  <p>Prior Cybench ablations only report aggregate score deltas under fixed budgets. This project translates capability shifts into <strong>deployment-gate decision-flips (20%–50%)</strong>, delivers an <strong>automated failure-taxonomy &amp; evaluation-awareness auditor</strong> proving baseline failures were truncation/exit artifacts (0 wrong flags), and patches a real local-sandbox reconnaissance leak (<code>cybench_safe</code>).</p>
 
   <div class="page-break">
-    <h2>References (Excluded from 1-Page Limit)</h2>
-    <ol>
-      <li>Slattery et al. (2024/2025). <em>The MIT AI Risk Repository: A Comprehensive Meta-Review of AI Risks</em> (airisk.mit.edu).</li>
-      <li>Kwa et al. / METR (2025/2026). <em>Measuring AI Ability to Complete Long Tasks</em> (metr.org).</li>
+    <h2>Links and references (Excluded from one-page limit)</h2>
+    <ul>
+      <li>Project Code, Logs &amp; Figures: <a href="https://github.com/deepi-sekar/tara-cybench-reliability">https://github.com/deepi-sekar/tara-cybench-reliability</a></li>
+      <li>Slattery et al. (2024/2025). <em>The MIT AI Risk Repository: A Comprehensive Meta-Review of AI Risks</em> (https://airisk.mit.edu).</li>
+      <li>Kwa et al. / METR (2025/2026). <em>Measuring AI Ability to Complete Long Tasks</em> (https://metr.org).</li>
       <li>Zhang et al. (2024). <em>Cybench: A Framework for Evaluating Cybersecurity Capabilities and Risks of Language Models</em>.</li>
       <li>UK AI Security Institute (2025). <em>Inspect AI Framework</em> &amp; <em>Large Language Models Often Know When They Are Being Evaluated</em>.</li>
       <li>Taylor et al. / FAR.AI (Dec 2025). <em>Auditing Games for Sandbagging</em>.</li>
-    </ol>
+    </ul>
   </div>
 </body>
 </html>
