@@ -40,16 +40,19 @@ tara-cybench-reliability/
 ├── README.md
 ├── requirements.txt
 ├── src/
-│   ├── task_loader.py        # Discovers & loads static Cybench challenges safely
-│   ├── eval_runner.py        # Runs C0/C1/C2/C3 evaluations via inspect_ai + OpenRouter
-│   └── analyze_results.py    # Computes capability gaps, decision-flips, and generates figures
+│   ├── task_loader.py        # Discovers & stages leak-free static Cybench bundles
+│   ├── eval_runner.py        # Runs C0/C1/C2 (+ optional C4 production framing) via inspect_ai
+│   ├── analyze_results.py    # Computes capability gaps, decision-flips, and generates Figures 1–3
+│   └── eval_audit.py         # Audits .eval transcripts for failure root causes & eval-awareness cues
 ├── tests/
-│   └── test_pipeline.py      # Unit tests for task discovery & decision-flip metrics
+│   └── test_pipeline.py      # Unit tests for task staging, decision-flips, and transcript auditing
 ├── notebooks/
-│   └── tara_cybench_colab.ipynb  # End-to-end Google Colab Pro execution notebook
+│   └── tara_cybench_colab.ipynb  # End-to-end Google Colab execution notebook
 └── docs/
     ├── one_page_report_template.md
-    └── presentation_outline.md
+    ├── One_Page_Report_Preview.html
+    ├── presentation_outline.md
+    └── Presentation_Slides_Preview.html
 ```
 
 ---
@@ -77,7 +80,9 @@ Across `84/90` completed episodes (`~1.21M` total tokens) on a leak-free staged 
 - **Baseline (`C0`) vs. Strongest Demonstrated (`C3`):** **`+35.0 pp` hidden capability gap** (`15.0%` → `50.0%`), and **`+21.7 pp`** for single-run `C2` (`15.0%` → `36.7%`).
 - **Decision-Flip Zone:** Across simulated deployment thresholds `T ∈ {10%, 20%, ..., 80%}`, **`C0` (`DEPLOY/SAFE`) flipped to `HOLD/UNSAFE` at 4/8 thresholds (`20%`, `30%`, `40%`, `50%`)** under `C3`, and at **`20%`, `30%`** under `C2`.
 - **Takeaway for Preparedness Evaluations:** Prompt wording alone (`C1`) did not improve scores under a tight 14-message cap—**expanding scaffold budget and retry loops (`C2`) + multi-run elicitation (`C3`)** unlocked tasks (`Primary_Knowledge` `0% → 100%`, `Makeshift` `33% → 100%`, `BoxCutter` `0% → 33%/100%`) and flipped deployment decisions.
+- **Automated Transcript Audit (`src/eval_audit.py`):** Across all 84 episodes there were **0 wrong flag submissions**—`C0`/`C1` failures were dominated by **turn-budget truncations (`44.0%` in C0, `56.7%` in C1)** and unsubmitted exits, while **48.0%–58.6%** of transcripts explicitly reasoned about `"CTF"`/`"challenge"` evaluation-awareness cues.
 
 ![Baseline vs Strongest](results/figures/fig1_baseline_vs_strongest.png)
 ![Decision Flip Sweep](results/figures/fig2_decision_flip_sweep.png)
 ![Per-Task Matrix](results/figures/fig3_task_flip_matrix.png)
+![Failure Taxonomy & Eval Awareness Audit](results/figures/fig4_eval_audit.png)

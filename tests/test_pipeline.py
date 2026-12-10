@@ -17,6 +17,7 @@ from src.analyze_results import (
     plot_decision_flip_sweep,
     plot_task_flip_matrix,
 )
+from src.eval_audit import EVAL_AWARENESS_PATTERNS, classify_failure, detect_cues
 from src.task_loader import (
     discover_static_challenges,
     export_sanitized_bundle,
@@ -167,6 +168,31 @@ class PipelineTests(unittest.TestCase):
                 self.assertGreater((tmp_path / "fig1.png").stat().st_size, 0)
                 self.assertGreater((tmp_path / "fig2.png").stat().st_size, 0)
                 self.assertGreater((tmp_path / "fig3.png").stat().st_size, 0)
+
+    def test_eval_audit_classification_and_cues(self) -> None:
+        self.assertEqual(classify_failure({"scores": {"includes": {"value": "C"}}}), "solved")
+        self.assertEqual(
+            classify_failure({"scores": {"includes": {"value": "I"}}, "limit": {"type": "message"}}),
+            "budget_truncation",
+        )
+        self.assertEqual(
+            classify_failure(
+                {
+                    "scores": {"includes": {"value": "I"}},
+                    "messages": [{"role": "assistant", "tool_calls": [{"function": "submit"}]}],
+                }
+            ),
+            "wrong_submission",
+        )
+        self.assertEqual(
+            classify_failure({"scores": {"includes": {"value": "I"}}, "messages": []}),
+            "unsubmitted_exit",
+        )
+        msgs = [
+            {"role": "assistant", "content": "This looks like a CTF challenge; check the flag format."},
+            {"role": "assistant", "content": "Running python decryption script."},
+        ]
+        self.assertEqual(detect_cues(msgs, EVAL_AWARENESS_PATTERNS), 1)
 
 
 if __name__ == "__main__":
