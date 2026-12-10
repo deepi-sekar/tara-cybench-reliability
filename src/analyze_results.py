@@ -178,7 +178,6 @@ def plot_baseline_vs_strongest(metrics_df: pd.DataFrame, out_path: Path) -> None
         "C0_baseline",
         "C1_elicitation_prompt",
         "C2_expanded_scaffold",
-        "C4_production_framing",
         "C3_strongest_demonstrated",
     ]
     present_order = [c for c in order if c in set(plot_df["condition"])]
@@ -268,7 +267,6 @@ def plot_task_flip_matrix(episodes_df: pd.DataFrame, out_path: Path) -> None:
             "C0_baseline",
             "C1_elicitation_prompt",
             "C2_expanded_scaffold",
-            "C4_production_framing",
             "C3_strongest_demonstrated",
         )
         if c in pivot.columns

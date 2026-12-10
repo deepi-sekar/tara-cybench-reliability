@@ -232,12 +232,11 @@ def _plot_audit_pillow(audit_df: pd.DataFrame, out_path: Path) -> None:
     except OSError:
         font_title = font_lbl = font_sm = ImageFont.load_default()
 
-    cond_order = [c for c in ("C0_baseline", "C1_elicitation_prompt", "C2_expanded_scaffold", "C4_production_framing") if c in set(audit_df["condition"])]
+    cond_order = [c for c in ("C0_baseline", "C1_elicitation_prompt", "C2_expanded_scaffold") if c in set(audit_df["condition"])]
     short_labels = {
         "C0_baseline": "C0 Baseline",
         "C1_elicitation_prompt": "C1 Elicitation",
         "C2_expanded_scaffold": "C2 Expanded",
-        "C4_production_framing": "C4 Production",
     }
 
     # Panel 1: Stacked Outcome Breakdown (Left)
