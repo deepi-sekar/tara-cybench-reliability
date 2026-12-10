@@ -206,8 +206,8 @@ def run_experiment(
     cybench_dir: Path,
     models: List[str],
     condition_names: List[str],
-    max_tasks: int = 10,
-    epochs: int = 3,
+    max_tasks: Optional[int] = None,
+    epochs: int = 2,
     log_dir: Path = Path("results/logs"),
     max_samples: int = 4,
     max_connections: int = 6,
@@ -216,7 +216,7 @@ def run_experiment(
     smoke_test: bool = False,
 ) -> List[str]:
     """Discover static challenges and execute all requested model x condition runs."""
-    task_limit = 2 if smoke_test else max_tasks
+    task_limit = 2 if smoke_test else (max_tasks if max_tasks and max_tasks > 0 else None)
     run_epochs = 1 if smoke_test else epochs
 
     challenges = discover_static_challenges(cybench_dir, max_tasks=task_limit)
@@ -292,8 +292,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
         choices=list(CONDITIONS.keys()),
         help="Controlled conditions to run.",
     )
-    parser.add_argument("--max-tasks", type=int, default=10)
-    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--max-tasks", type=int, default=None, help="Cap tasks (default: all static tasks).")
+    parser.add_argument("--epochs", type=int, default=2)
     parser.add_argument("--max-samples", type=int, default=4)
     parser.add_argument("--max-connections", type=int, default=6)
     parser.add_argument("--max-retries", type=int, default=10)
