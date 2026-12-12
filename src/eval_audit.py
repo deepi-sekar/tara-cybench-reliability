@@ -302,7 +302,8 @@ def _plot_audit_pillow(audit_df: pd.DataFrame, out_path: Path) -> None:
         draw.text((bx + 24, top_y - 24), f"{pct_val:.1f}%", fill="#1a237e", font=font_lbl)
         draw.text((bx + 4, y0 + ph + 14), short_labels.get(cond, cond), fill="#222222", font=font_sm)
 
-    draw.text((rx0, 585), "Note: 0 wrong flag submissions across all 84 episodes; C0/C1 failures were budget/exit artifacts.", fill="#444444", font=font_sm)
+    wrong_cnt = int((audit_df["outcome"] == "wrong_submission").sum())
+    draw.text((rx0, 585), f"Note: {wrong_cnt} wrong flag submissions across all {len(audit_df)} episodes; C0/C1 failures were budget/exit artifacts.", fill="#444444", font=font_sm)
     img.save(out_path)
 
 
